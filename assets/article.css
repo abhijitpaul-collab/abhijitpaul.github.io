@@ -1,0 +1,29 @@
+/* Article pages (writing/*.html) */
+.article { padding:clamp(52px,8vw,110px) clamp(24px,11vw,170px) clamp(64px,10vw,136px); }
+.article-header { max-width:860px; margin:0 auto 48px; }
+.article-header .eyebrow a { color:var(--accent); }
+.article-header h1 { font-family:"Playfair Display",Georgia,serif; font-weight:600; letter-spacing:-.04em; line-height:1.02; font-size:clamp(38px,5.4vw,68px); margin:22px 0 26px; }
+.article-summary { font-size:clamp(19px,1.9vw,24px); line-height:1.4; margin:0 0 22px; }
+.article-meta { font:500 12px "DM Mono",monospace; letter-spacing:.06em; color:#59615d; border-top:1px solid var(--ink); padding-top:13px; margin:0; text-transform:uppercase; }
+.article-body { max-width:700px; margin:0 auto; font-size:18px; line-height:1.7; color:#2f3936; }
+.article-body h2 { font-family:"Playfair Display",Georgia,serif; font-weight:600; letter-spacing:-.03em; line-height:1.1; font-size:clamp(28px,3.2vw,38px); color:var(--ink); margin:56px 0 18px; }
+.article-body p, .article-body ul, .article-body ol { margin:0 0 20px; }
+.article-body li { margin-bottom:10px; padding-left:4px; }
+.article-body a { color:var(--accent); border-bottom:1px solid currentColor; }
+.article-body strong { color:var(--ink); }
+.article-body code { font:15px "DM Mono",monospace; background:var(--warm); padding:1px 5px; }
+.article-body figure { margin:36px calc(-1 * clamp(0px,8vw,140px)); }
+.article-body figure img { width:100%; height:auto; display:block; border-radius:12px; }
+.table-wrap { overflow-x:auto; margin:0 0 24px; }
+.article-body table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.45; }
+.article-body th { text-align:left; font:500 11px "DM Mono",monospace; letter-spacing:.06em; text-transform:uppercase; border-bottom:1px solid var(--ink); padding:10px 12px 10px 0; }
+.article-body td { border-bottom:1px solid var(--line); padding:12px 12px 12px 0; vertical-align:top; }
+
+/* Writing list on the homepage */
+.writing-list { list-style:none; padding:0; margin:40px 0 0; max-width:670px; }
+.writing-list li { border-top:1px solid var(--ink); padding:16px 0 18px; }
+.writing-list a { display:block; font-family:"Playfair Display",Georgia,serif; font-size:clamp(21px,2.2vw,27px); font-weight:600; letter-spacing:-.02em; line-height:1.2; }
+.writing-list a:hover { color:var(--accent); }
+.writing-list span { display:block; margin-top:8px; font:500 11px "DM Mono",monospace; letter-spacing:.06em; color:#59615d; text-transform:uppercase; }
+
+@media (max-width:680px) { .article-body { font-size:17px; } .article-body figure { margin:28px 0; } }

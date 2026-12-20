@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="How a six-stage multi-agent pipeline — Figma validation, low-level design, code authoring, code review, test authoring, and test-result validation — was structured for production use in enterprise digital commerce, and the three design rules that made it trustworthy: ground every agent, type every handoff, and gate every promotion." />
+    <meta name="author" content="Abhijit Paul" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Inside a Production Multi-Agent SDLC Pipeline: Architecture and Human-in-the-Loop Gates" />
+    <meta property="og:description" content="How a six-stage multi-agent pipeline — Figma validation, low-level design, code authoring, code review, test authoring, and test-result validation — was structured for production use in enterprise digital commerce, and the three design rules that made it trustworthy: ground every agent, type every handoff, and gate every promotion." />
+    <title>Inside a Production Multi-Agent SDLC Pipeline: Architecture and Human-in-the-Loop Gates | Abhijit Paul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="stylesheet" href="../assets/article.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html#home">AP<span>.</span></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Primary navigation">
+        <a href="../index.html#about">About</a><a href="../index.html#research">Research</a><a href="../index.html#publications">Publications</a>
+        <a href="../index.html#cv">CV</a><a class="nav-contact" href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article">
+        <header class="article-header">
+          <p class="eyebrow"><a href="../index.html#publications">← Selected writing</a> · ARTICLE</p>
+          <h1>Inside a Production Multi-Agent SDLC Pipeline: Architecture and Human-in-the-Loop Gates</h1>
+          <p class="article-summary">How a six-stage multi-agent pipeline — Figma validation, low-level design, code authoring, code review, test authoring, and test-result validation — was structured for production use in enterprise digital commerce, and the three design rules that made it trustworthy: ground every agent, type every handoff, and gate every promotion.</p>
+          <p class="article-meta">Abhijit Paul · <time datetime="2026-12-19">19 December 2026</time></p>
+        </header>
+        <div class="article-body">
+          <p>Most writing about AI coding agents is about one agent in one editor, answering one developer. That is a useful tool, but it isn't how enterprise software gets delivered. Enterprise delivery is a chain: a design becomes a technical plan, the plan becomes code, the code is reviewed and tested, and the test evidence decides whether anything ships. Each link has its own owners, artifacts, and failure modes.</p>
+          <p>Over the past year, working with peer engineering leaders, I co-architected a multi-agent pipeline that puts AI agents into every link of that chain. It now runs in production across several high-traffic consumer commerce and self-service web properties. This article describes how that pipeline is structured and why. It is written as an architecture you can adapt, not a product description. I've left out internal implementation details and kept to the design decisions that transfer.</p>
+          <h2 id="the-problem-with-a-single-do-everything-agent">The problem with a single "do-everything" agent</h2>
+          <p>The obvious first design is one capable agent that takes a ticket and produces a pull request. Research systems such as <a href="https://arxiv.org/abs/2405.15793">SWE-agent</a>, evaluated on benchmarks like <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a>, show how far that approach has come on isolated repository tasks. Inside a large commerce organization, three problems appear quickly:</p>
+          <ol><li><strong>No checkpoint matches how the organization already works.</strong> Design, architecture, engineering, and QA each have accountable owners. One agent that jumps from ticket to pull request skips all of them, so the people who are accountable for each step can't see where a mistake came in.</li><li><strong>Errors compound silently.</strong> A misread design becomes a wrong plan, which becomes wrong code with passing tests that check the wrong thing. By the time a human looks, the mistake is spread across the whole diff.</li><li><strong>Context doesn't fit.</strong> A real commerce codebase, with its design system, shared components, standards, and test conventions, is far larger than what any single prompt can carry. The agent ends up guessing at conventions it should be following.</li></ol>
+          <p>Role-based multi-agent frameworks such as <a href="https://arxiv.org/abs/2308.00352">MetaGPT</a> and <a href="https://arxiv.org/abs/2307.07924">ChatDev</a> showed the value of breaking software work into specialized roles with structured hand-offs, and <a href="https://arxiv.org/abs/2312.13010">AgentCoder</a> showed the benefit of separating code generation from test generation. Our pipeline applies the same idea to how an enterprise actually delivers software: the stages follow the organization's real delivery steps, and the hand-offs follow its real approval points.</p>
+          <h2 id="the-architecture-six-stages-one-grounding-layer-gates-everywhere">The architecture: six stages, one grounding layer, gates everywhere</h2>
+          <figure><img src="../assets/img/multi-agent-sdlc-pipeline.svg" alt="Six-stage multi-agent SDLC pipeline with a shared grounding layer, a gate at every handoff, and a human promotion gate" width="1200" height="600" /></figure>
+          <p>The pipeline has six agent stages:</p>
+          <div class="table-wrap"><table><thead><tr><th>Stage</th><th>Agent's job</th><th>Artifact it hands off</th></tr></thead><tbody><tr><td>1. Figma validation</td><td>Check the design against the design system and existing components before any code is planned</td><td>Design findings</td></tr><tr><td>2. Low-level design</td><td>Turn the validated design and requirement into a concrete technical plan in terms of the existing codebase</td><td>LLD document</td></tr><tr><td>3. Code authoring</td><td>Implement the plan using existing components, patterns, and standards</td><td>Code diff</td></tr><tr><td>4. Code review</td><td>Review the diff against the plan, the standards, and the surrounding code</td><td>Review report</td></tr><tr><td>5. Test authoring</td><td>Write tests that follow the team's existing test conventions</td><td>Test suite</td></tr><tr><td>6. Test-result validation</td><td>Check that the results actually show the intended behavior, not just a passing run</td><td>Validation report</td></tr></tbody></table></div>
+          <p>Two cross-cutting structures sit around those stages: a <strong>grounding layer</strong> that every agent reads from, and <strong>gates</strong> at every handoff, with a final human promotion gate before anything moves toward production. Those two structures are where most of the design effort went. They follow from three rules.</p>
+          <h2 id="rule-1-ground-every-agent-in-the-existing-system">Rule 1: Ground every agent in the existing system</h2>
+          <p>The most common failure of AI-generated code in a mature codebase isn't that it's wrong. It's that it's <em>foreign</em>: correct in isolation but ignoring the component library, re-implementing a utility that already exists, or using a pattern the team retired two years ago. Foreign code is expensive because reviewers have to catch it by hand, and it piles up as inconsistency.</p>
+          <p>So no agent in the pipeline works from the ticket alone. Every stage is grounded in the existing system through a shared grounding layer: the codebase and its component library, the Figma designs and design system, architecture and coding standards, and the existing test suites and their conventions. The design agent checks against components that really exist. The code agent is pushed to reuse them. The test agent copies how the team already writes tests.</p>
+          <p>The lesson I'd pass on is that <strong>grounding is a shared service, not a per-agent prompt trick.</strong> If each agent assembles its own context, they slowly drift apart and stop agreeing on what "the system" is. One grounding layer means the design check, the code, and the tests all reason about the same reality.</p>
+          <h2 id="rule-2-type-every-handoff">Rule 2: Type every handoff</h2>
+          <p>Each stage produces a defined artifact, not free-form chat output. A low-level design is a document with a known structure. A review is a report with findings tied to specific changes. A test-result validation is a verdict with evidence.</p>
+          <p>Typed handoffs do three things:</p>
+          <ul><li><strong>They make gates possible.</strong> You can only check an artifact automatically or efficiently if you know what shape it should have. "Does this LLD say which existing components it reuses?" is a check you can run. "Is this chat transcript good?" is not.</li><li><strong>They contain errors.</strong> When a stage's output is a reviewable artifact, a misread design is caught as a bad LLD <em>before</em> it becomes bad code.</li><li><strong>They create traceability.</strong> Every change that reaches review carries a chain: which design findings led to which plan, which plan led to which diff, and which tests show it works. When governance asks "why is this code here?", the answer is already on record.</li></ul>
+          <p>That last point matters more in the enterprise than in research settings. When a large share of a diff was written by an agent, the question auditors and engineering leaders ask isn't "was AI used?" but "can you show how this decision was made?" Typed handoffs answer that by design.</p>
+          <h2 id="rule-3-gate-every-handoff-and-keep-a-human-on-promotion">Rule 3: Gate every handoff, and keep a human on promotion</h2>
+          <p>Every arrow in the diagram is a gate with human-in-the-loop governance, and nothing moves toward production without human approval. The pattern I recommend is two layers: automated checks confirm the artifact meets its contract, and human judgment goes where it matters most, such as an ambiguous design, a risky change, or a disagreement between the review agent and the code.</p>
+          <p>Some notes on the design:</p>
+          <ul><li><strong>Gates are where autonomy is set.</strong> The question "how much should we trust the agents?" doesn't have one answer for the whole pipeline. It has an answer <em>per gate</em>. A low-risk, well-grounded change can pass a gate with a light review, while a change touching checkout or payments gets full human scrutiny. You can adjust trust one gate at a time.</li><li><strong>The reviewer and the author are different agents.</strong> Separating code authoring from code review, and test authoring from test-result validation, avoids an agent grading its own work. The validation stage asks the harder question: did the tests show the intended behavior, or did they just pass?</li><li><strong>The human approves; the human isn't the safety net.</strong> If people at the gate are catching basic errors, the earlier stages are failing. In a healthy pipeline the gates mostly confirm work, and reviewers spend their attention on judgment calls rather than rework.</li></ul>
+          <h2 id="what-we-measure">What we measure</h2>
+          <p>A pipeline like this has to justify itself in delivery terms, not demo terms. These are the questions I'd track:</p>
+          <ul><li><strong>Acceptance at each gate:</strong> how often each stage's artifact passes without rework. A low rate points to the stage, or the grounding, that needs work.</li><li><strong>Where defects come from:</strong> when a problem is found late, which stage introduced it and which gate should have caught it.</li><li><strong>Cycle time from design to validated change,</strong> compared with the same kind of work before the pipeline.</li><li><strong>Reviewer effort:</strong> whether human attention is moving from catching mistakes to making decisions.</li></ul>
+          <h2 id="what-i-d-tell-a-team-starting-out">What I'd tell a team starting out</h2>
+          <ol><li><strong>Start from your delivery process, not from the agent.</strong> Map the stages and approval points you already have, then put an agent in each. People adopt a pipeline more readily when it fits the way they already work.</li><li><strong>Invest in the grounding layer first.</strong> Most of the quality gains come from agents that actually know your codebase and design system. Better prompts can't make up for context that isn't there.</li><li><strong>Define the artifacts before writing the agents.</strong> If you can't describe what a good LLD or a good review looks like, you can't gate it, and you can't trace it.</li><li><strong>Set autonomy gate by gate, and revisit it.</strong> Begin with heavy human review everywhere, measure acceptance rates, and lighten the gates where the evidence supports it.</li><li><strong>Separate making from checking.</strong> Wherever an agent produces something, a different agent or a human should evaluate it.</li></ol>
+          <h2 id="what-s-next">What's next</h2>
+          <p>This article is the overview. Over the coming months I'll go deeper into specific parts: how to decide where the human belongs in each gate, grounding agents in design through automated Figma validation, and what we've learned about AI-written tests and validating their results. Next, a related governance question: how to enforce compliance rules for agentic AI deterministically when the detectors themselves are statistical.</p>
+          <p>If you're building something similar, or have found different answers to the same tradeoffs, I'd like to hear from you. My <a href="../index.html#contact">About</a> page has the way to reach me.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer><span>© <span id="year"></span> Abhijit Paul</span><a href="#">Back to top ↑</a></footer>
+    <script src="../assets/main.js"></script>
+  </body>
+</html>
