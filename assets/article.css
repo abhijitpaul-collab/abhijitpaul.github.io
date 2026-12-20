@@ -27,3 +27,26 @@
 .writing-list span { display:block; margin-top:8px; font:500 11px "DM Mono",monospace; letter-spacing:.06em; color:#59615d; text-transform:uppercase; }
 
 @media (max-width:680px) { .article-body { font-size:17px; } .article-body figure { margin:28px 0; } }
+
+/* Homepage sections: about facts, research topics, papers, talks, contact */
+.fact-list, .topic-list, .pub-list, .talk-list { list-style:none; padding:0; margin:40px 0 0; max-width:670px; }
+.fact-list li { border-top:1px solid var(--ink); display:flex; justify-content:space-between; gap:20px; padding:13px 0; font-size:14px; }
+.fact-list span { color:#59615d; } .fact-list strong { font-weight:600; text-align:right; } .fact-list a:hover { color:var(--accent); }
+.topic-list li { border-top:1px solid var(--ink); padding:16px 0 18px; }
+.topic-list strong { display:block; font-family:"Playfair Display",Georgia,serif; font-size:clamp(20px,2vw,24px); font-weight:600; letter-spacing:-.02em; margin-bottom:6px; }
+.topic-list span { display:block; color:#47504c; }
+.list-heading { font:500 11px "DM Mono",monospace; letter-spacing:.08em; text-transform:uppercase; margin:48px 0 0; }
+.list-heading + .pub-list, .list-heading + .writing-list { margin-top:14px; }
+.pub-list li, .talk-list li { border-top:1px solid var(--ink); padding:18px 0 20px; }
+.split-section .pub-list p, .split-section .talk-list p { margin:0 0 6px; }
+.split-section .pub-title, .split-section .talk-title { font-family:"Playfair Display",Georgia,serif; font-size:clamp(19px,2vw,23px); font-weight:600; letter-spacing:-.015em; line-height:1.25; color:var(--ink); }
+.split-section .pub-authors { color:var(--ink); font-size:15px; }
+.split-section .pub-venue, .split-section .talk-meta { font-size:15px; }
+.pub-tags { margin-top:10px !important; }
+.pub-tags span, .upcoming { display:inline-block; font:500 11px "DM Mono",monospace; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--ink); padding:3px 8px; }
+.pub-tags .award { background:var(--accent); border-color:var(--accent); color:#fff; }
+.split-section .talk-date { font:500 12px "DM Mono",monospace; letter-spacing:.06em; text-transform:uppercase; color:#59615d; }
+.upcoming { margin-left:8px; color:var(--accent); border-color:var(--accent); padding:1px 6px; }
+.split-section .talk-cta { margin-top:30px; font-weight:600; color:var(--ink); } .talk-cta a { color:var(--accent); }
+.email-list { display:flex; flex-direction:column; align-items:flex-start; gap:18px; margin-top:36px; } .email-list .email { margin-top:0; }
+@media (max-width:680px) { .fact-list li { flex-direction:column; gap:4px; } .fact-list strong { text-align:left; } }
