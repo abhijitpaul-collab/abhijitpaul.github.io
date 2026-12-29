@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Confidence-gated arbitration: a statistical detector's verdict is accepted only when it is a confident "permissible"; every other action is escalated to a versioned compliance-as-code policy engine, uncovered cases go to a human, and all decisions are written to a hash-chained evidence ledger</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <marker id="aT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/></marker>
+    <marker id="aV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="620" rx="16" fill="#0f172a"/>
+  <text x="40" y="52" fill="#f8fafc" font-size="22" font-weight="700">Confidence-gated arbitration (CGA)</text>
+  <text x="40" y="78" fill="#94a3b8" font-size="14">Statistics clear only what they are confident is safe. Everything else gets a deterministic, versioned, fully traced verdict.</text>
+
+  <g text-anchor="middle">
+    <!-- Agent -->
+    <rect x="40" y="150" width="200" height="100" rx="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <text x="140" y="190" fill="#f8fafc" font-size="16" font-weight="700">Agent</text>
+    <text x="140" y="214" fill="#94a3b8" font-size="13">proposes action a</text>
+    <text x="140" y="232" fill="#94a3b8" font-size="13">in context x</text>
+
+    <!-- Detector -->
+    <rect x="290" y="150" width="220" height="100" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+    <text x="400" y="190" fill="#f8fafc" font-size="16" font-weight="700">Statistical detector</text>
+    <text x="400" y="214" fill="#94a3b8" font-size="13">prediction ŷ(x)</text>
+    <text x="400" y="232" fill="#94a3b8" font-size="13">calibrated confidence c(x)</text>
+
+    <!-- Arbitration -->
+    <rect x="560" y="150" width="200" height="100" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="660" y="190" fill="#fbbf24" font-size="16" font-weight="700">Arbitration layer</text>
+    <text x="660" y="214" fill="#94a3b8" font-size="13">risk tier r(x)</text>
+    <text x="660" y="232" fill="#94a3b8" font-size="13">threshold τ(r)</text>
+
+    <!-- S path -->
+    <rect x="830" y="100" width="330" height="96" rx="10" fill="#0f2a2a" stroke="#5eead4" stroke-width="2"/>
+    <text x="995" y="130" fill="#5eead4" font-size="15" font-weight="700">S · Statistical clearance</text>
+    <text x="995" y="155" fill="#e2e8f0" font-size="13">ŷ = permissible and c(x) ≥ τ(r)</text>
+    <text x="995" y="177" fill="#94a3b8" font-size="13">execute with a lightweight record</text>
+
+    <!-- D path -->
+    <rect x="830" y="236" width="330" height="110" rx="10" fill="#1e1b3a" stroke="#a78bfa" stroke-width="2"/>
+    <text x="995" y="266" fill="#c4b5fd" font-size="15" font-weight="700">D · Compliance-as-code</text>
+    <text x="995" y="291" fill="#e2e8f0" font-size="13">policy engine at version π</text>
+    <text x="995" y="313" fill="#94a3b8" font-size="13">permit or block, naming rule ID + version</text>
+    <text x="995" y="333" fill="#94a3b8" font-size="13">same input + same π → same verdict</text>
+
+    <!-- Human -->
+    <rect x="830" y="388" width="330" height="62" rx="10" fill="#2a2110" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="995" y="414" fill="#fbbf24" font-size="15" font-weight="700">Human review</text>
+    <text x="995" y="436" fill="#94a3b8" font-size="13">no policy covers the case: never a silent default</text>
+
+    <!-- Ledger -->
+    <rect x="40" y="500" width="1120" height="76" rx="10" fill="#111c2b" stroke="#334155" stroke-width="2"/>
+    <text x="600" y="530" fill="#f8fafc" font-size="16" font-weight="700">Evidence ledger · append-only, hash-chained</text>
+    <text x="600" y="555" fill="#94a3b8" font-size="13">Fail-closed: a D verdict takes effect only after its full trace (input, policy version, verdict, timestamp, hash link) is written</text>
+  </g>
+
+  <!-- flow arrows -->
+  <line x1="240" y1="200" x2="286" y2="200" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="510" y1="200" x2="556" y2="200" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M760,180 C795,180 795,148 826,148" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#aT)"/>
+  <path d="M760,222 C795,222 795,290 826,290" fill="none" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#aV)"/>
+  <line x1="995" y1="346" x2="995" y2="384" stroke="#fbbf24" stroke-width="2" marker-end="url(#aG)"/>
+  <text x="560" y="128" fill="#5eead4" font-size="12" font-weight="600">confident "permissible"</text>
+  <text x="560" y="282" fill="#c4b5fd" font-size="12" font-weight="600">otherwise, incl. every</text>
+  <text x="560" y="298" fill="#c4b5fd" font-size="12" font-weight="600">predicted breach</text>
+
+  <!-- ledger writes -->
+  <path d="M1160,148 L1182,148 L1182,538 L1164,538" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#aT)"/>
+  <path d="M830,320 L800,320 L800,496" fill="none" stroke="#a78bfa" stroke-width="3" marker-end="url(#aV)"/>
+  <line x1="995" y1="450" x2="995" y2="496" stroke="#fbbf24" stroke-width="2" marker-end="url(#aG)"/>
+  <text x="790" y="440" fill="#c4b5fd" font-size="12" font-weight="600" text-anchor="end">complete trace</text>
+  <text x="1176" y="470" fill="#5eead4" font-size="12" font-weight="600" text-anchor="end">minimal record</text>
+
+  <!-- equation footer -->
+  <text x="40" y="604" fill="#64748b" font-size="13" font-family="JetBrains Mono, Menlo, monospace">audit completeness C(τ) = escalation rate e(τ) = Pr[A(x) = D]</text>
+</svg>

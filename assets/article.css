@@ -26,3 +26,7 @@
 .article-body td { border-bottom:1px solid var(--line); padding:12px 14px; vertical-align:top; }
 .article-body tr:last-child td { border-bottom:0; }
 @media (max-width:760px) { .article-body { font-size:17px; } .article-body figure { margin:28px 0; } }
+.article-body .equation { overflow-x:auto; }
+.article-body .equation code { display:inline-block; padding:10px 14px; font-size:15px; white-space:pre; }
+.article-body .refs { font-size:15px; line-height:1.6; color:var(--muted); }
+.article-body .refs em { color:var(--text); }
